@@ -4,6 +4,7 @@ import Home from './Home';
 import Header from './Header';
 import PostsList from './PostsList';
 import { PostsContext } from './contexts/PostsContext';
+import PostDitails from './PostDitails';
 let Posts = [
   {
     id:0,
@@ -32,6 +33,7 @@ function App() {
           <Routes>
             <Route path="/" element={ <Home/> }/>
             <Route path="/Posts" element={ <PostsList/> }/>
+            <Route path="/Posts/:Postid" element={ <PostDitails/> }/>
           </Routes>
         </header>
       </div>
