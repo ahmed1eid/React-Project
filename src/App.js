@@ -1,24 +1,41 @@
-import logo from './logo.svg';
+import { Routes, Route } from "react-router";
 import './App.css';
+import Home from './Home';
+import Header from './Header';
+import PostsList from './PostsList';
+import { PostsContext } from './contexts/PostsContext';
+let Posts = [
+  {
+    id:0,
+    title: "Post title",
+    content: "Post content"
+  },
+  {
+    id:1,
+    title: "Another Post title",
+    content: "Another Post content"
+  },
+  {
+    id:2,
+    title: "Yet Another Post title",
+    content: "Yet Another Post content"
+  }
+];
+
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <PostsContext.Provider value={Posts}>
+      <div className="App">
+        <Header />
+        <header className="App-content">
+          <Routes>
+            <Route path="/" element={ <Home/> }/>
+            <Route path="/Posts" element={ <PostsList/> }/>
+          </Routes>
+        </header>
+      </div>
+    </PostsContext.Provider>
   );
 }
 
