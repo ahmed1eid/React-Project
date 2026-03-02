@@ -5,6 +5,7 @@ import Header from './Header';
 import PostsList from './PostsList';
 import { PostsContext } from './contexts/PostsContext';
 import PostDitails from './PostDitails';
+import AccordionUsage from './AccordionUsage';
 let Posts = [
   {
     id:0,
@@ -34,6 +35,7 @@ function App() {
             <Route path="/" element={ <Home/> }/>
             <Route path="/Posts" element={ <PostsList/> }/>
             <Route path="/Posts/:Postid" element={ <PostDitails/> }/>
+            <Route path="/MuiChallenge" element={ <AccordionUsage/> }/>
           </Routes>
         </header>
       </div>
